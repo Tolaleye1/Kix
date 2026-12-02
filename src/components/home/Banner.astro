@@ -1,0 +1,25 @@
+---
+import {imgAttrs} from '../../wix/media';
+import type {HomeSlide} from '../../lib/homepage';
+import Surface from '../ui/Surface.astro';
+import Heading from '../ui/Heading.astro';
+import Link from '../ui/Link.astro';
+import MediaTile from '../ui/MediaTile.astro';
+import CarouselDots from '../ui/CarouselDots.astro';
+import IconButton from '../ui/IconButton.astro';
+interface Props { id:string; kind:'hero'|'collection'; slides:HomeSlide[]; }
+const {id,kind,slides}=Astro.props;
+---
+<section class="home-wide" aria-label={kind==='hero'?'Featured Kix styles':'Collection preview'} data-carousel>
+ <Surface tone={kind==='hero'?'beige':'campaign'} class={'home-banner home-banner--'+kind}>
+ {slides.length===0 && <div class="home-banner-copy home-banner-unavailable"><Heading level={kind==='hero'?'h1':'h2'}>Styles unavailable</Heading><p class="ui-note">We couldn’t load the featured styles. <Link href="/" data-catalog-retry>Try again</Link></p></div>}
+ {slides.map((slide,index) => {
+  const attrs=imgAttrs(slide.product.imageUrl,'(max-width: 599px) 90vw, 56vw');
+  return <div id={id+'-'+index} class="home-slide" data-slide hidden={index!==0} role="group" aria-roledescription="slide" aria-label={(index+1)+' of '+slides.length}>
+  <div class="home-banner-copy"><p class="ui-eyebrow">{slide.eyebrow}</p><Heading level={kind==='hero'&&index===0?'h1':'h2'} variant={kind==='hero'?'hero':'campaign'}>{slide.title.map(line => <span class="ui-heading-line">{line}</span>)}</Heading><p class="ui-lead">{slide.copy}</p><Link variant="button" large href="#catalog-notice" data-home-event="promotion" data-promotion-id={kind+':'+slide.product.slug} data-placement={kind} data-product-id={slide.product.id} data-position={index+1} data-preview={slide.product.name+': shopping and product details are coming soon.'}>{kind==='hero'?'Shop Now':'Explore'}</Link></div>
+  <div class="home-banner-figure"><MediaTile fit="contain" tone="transparent" label={slide.product.name} src={attrs.src} width={1024} height={1024} srcset={attrs.srcSet} sizes={attrs.sizes} eager={kind==='hero'&&index===0} class="home-banner-media" /></div>
+ </div>})}
+ {slides.length>1 && <div class={'home-banner-controls home-banner-controls--'+kind}><CarouselDots count={slides.length} target={id} />{kind==='hero' && <div class="home-arrows"><IconButton icon="left" label="Previous featured style" variant="ghost" class="ui-carousel-arrow" data-slide-step="-1" /><IconButton icon="right" label="Next featured style" variant="ghost" class="ui-carousel-arrow" data-slide-step="1" /></div>}</div>}
+ <p class="sr-only" aria-live="polite" data-slide-status></p>
+ </Surface>
+</section>

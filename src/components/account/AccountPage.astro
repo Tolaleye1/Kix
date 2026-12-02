@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../home/Header.astro';
+import Heading from '../ui/Heading.astro';
+import TextField from '../ui/TextField.astro';
+import Button from '../ui/Button.astro';
+import Checkbox from '../ui/Checkbox.astro';
+import Link from '../ui/Link.astro';
+import Surface from '../ui/Surface.astro';
+import MediaTile from '../ui/MediaTile.astro';
+import PhotoCredit from '../ui/PhotoCredit.astro';
+import GoogleMark from '../ui/GoogleMark.astro';
+import Captcha from './Captcha';
+import { accountPhotos, photoSrcSet } from '../../data/unsplash';
+import '../../styles/site.css';
+interface Props { mode: 'sign-in' | 'create-account' | 'forgot-password'; }
+const { mode } = Astro.props;
+const signup = mode === 'create-account';
+const recovery = mode === 'forgot-password';
+const title = recovery ? 'Reset password' : signup ? 'Create account' : 'Sign in';
+const photo = accountPhotos[signup ? 'create-account' : 'sign-in'];
+---
+<Layout title={`${title} | Kix`} description="Your Kix account.">
+  <div class="account-page ui-storefront">
+    <Link href="#main" class="ui-skip-link">Skip to content</Link>
+    <Header account />
+    <main id="main" class:list={['account-layout', { 'account-layout--signup': signup }]}>
+      <Surface tone="beige" class="account-hero">
+        <div class="account-hero-copy">
+          <Heading variant="account-hero">{signup ? <><span class="ui-heading-line">JOIN A BIGGER</span><span class="ui-heading-line">SNEAKER CULTURE</span></> : <><span class="ui-heading-line">SNEAKERS</span><span class="ui-heading-line">MOVE CULTURE</span><span class="ui-heading-line">FORWARD</span></>}</Heading>
+          <p class="ui-account-copy">{signup ? <>Your next move starts here.<br />Make it yours.</> : <>Same passion.<br />A more personal experience.</>}</p>
+        </div>
+        <figure class="account-photo">
+          <MediaTile fit="cover" tone="transparent" class="account-photo-media" src={photo.url} label={photo.alt} width={photo.width} height={photo.height} srcset={photoSrcSet(photo)} sizes="(max-width: 899px) 100vw, 54vw" eager />
+        </figure>
+      </Surface>
+      <section class="account-form-region" aria-labelledby="account-title">
+        <div class="account-form-column">
+        <Surface tone="account" class="account-card">
+          <Heading level="h1" variant={signup ? 'account-signup' : 'account-title'} id="account-title">{title}</Heading>
+          <noscript><p class="ui-note">Enable JavaScript to use your account and its security checks.</p></noscript>
+          <p data-account-signed-in hidden>You are signed in. <Link href="/account">Go to your account</Link>.</p>
+          <form data-account-form data-mode={mode} novalidate aria-labelledby="account-title">
+            <div data-credential-fields>
+            {recovery && <p class="ui-note">Enter your account email. Wix will send a link to reset your password.</p>}
+            <div class="account-fields">
+              {signup && <div class="account-names"><TextField account id="first-name" label="First name" placeholder="First name" autocomplete="given-name" required /><TextField account id="last-name" label="Last name" placeholder="Last name" autocomplete="family-name" required /></div>}
+              <TextField account visibleLabel={!signup} id="email" label="Email" type="email" placeholder={signup ? 'Email address' : 'Enter your email'} autocomplete="email" inputmode="email" required />
+              {!recovery && <TextField account visibleLabel={!signup} id="password" helperOnFocus label="Password" type="password" placeholder={signup ? 'Password' : 'Enter your password'} autocomplete={signup ? 'new-password' : 'current-password'} helper={signup ? 'Use at least 8 characters.' : undefined} required />}
+              {signup && <TextField account id="confirm-password" label="Confirm password" type="password" placeholder="Confirm password" autocomplete="new-password" required />}
+            </div>
+            <div class="account-options">
+              {signup ? <div class="account-agreement"><Checkbox id="agreement" label="I agree to the Terms of Service and Privacy Policy." required>I agree to the <a class="ui-text-action" href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a class="ui-text-action" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</Checkbox></div> : !recovery && <a class="ui-text-action" href="/forgot-password">Forgot password?</a>}
+            </div>
+            {!recovery && <Captcha enabled={signup} client:only="react" />}
+            </div>
+            <div data-verification-fields hidden><p class="ui-note">Enter the code from Wix in this browser. If it expires, sign in again to request a new code.</p><TextField account visibleLabel id="verification-code" label="Verification code" autocomplete="one-time-code" /></div>
+            <Button account type="submit" data-account-action="submit" disabled>{recovery ? 'SEND RESET LINK' : title.toUpperCase()}</Button>
+            {!recovery && <div data-social-actions>
+            <div class="ui-or account-divider"><span>OR</span></div>
+            <a class="ui-button ui-button--outline ui-button--account ui-button--provider" data-google-login href="/api/auth/login?idp=google&returnToUrl=/account"><span class="ui-button__content"><GoogleMark />Continue with Google</span></a>
+            </div>}
+            <p class="ui-account-result account-result" data-account-result role="status" aria-live="polite" aria-atomic="true"></p>
+            <p data-account-restart hidden><Link href="/sign-in">Back to sign in</Link></p>
+          </form>
+        </Surface>
+          <p class="ui-note account-switch">{recovery ? <Link href="/sign-in">Back to sign in</Link> : signup ? <>Already a member? <Link href="/sign-in">Sign in</Link></> : <>New to Kix? <Link href="/create-account">Create account</Link></>}</p>
+        </div>
+      </section>
+    </main>
+    <footer class="account-footnote">
+      <PhotoCredit photo={photo} />
+      <p class="ui-note">Stock photo placeholder. Pictured shoes are not Kix products.</p>
+      <p class="ui-note"><Link href="/terms">Temporary terms</Link> · <Link href="/privacy">Privacy notice</Link></p>
+    </footer>
+    <p id="preview-status" class="ui-toast" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</Layout>
+<script>import '../../scripts/home'; import '../../scripts/account';</script>

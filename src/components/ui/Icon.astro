@@ -1,0 +1,9 @@
+---
+import { Search, UserRound, ShoppingBag, Heart, Menu, LayoutGrid, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Plus, Minus, X, ExternalLink, LockKeyhole, Truck, ShieldCheck, RotateCw, Gift, Star, StarHalf, Bookmark, Upload, Eye, EyeOff } from '@lucide/astro';
+const icons = { search: Search, user: UserRound, bag: ShoppingBag, heart: Heart, menu: Menu, grid: LayoutGrid, left: ChevronLeft, right: ChevronRight, up: ChevronUp, down: ChevronDown, plus: Plus, minus: Minus, close: X, external: ExternalLink, lock: LockKeyhole, truck: Truck, shield: ShieldCheck, rotate: RotateCw, gift: Gift, star: Star, halfStar: StarHalf, bookmark: Bookmark, share: Upload, eye: Eye, eyeOff: EyeOff };
+export type IconName = keyof typeof icons;
+interface Props { name: IconName; class?: string; }
+const { name, class: className } = Astro.props;
+const Glyph = icons[name];
+---
+<Glyph class:list={['ui-icon', className]} aria-hidden="true" focusable="false" />

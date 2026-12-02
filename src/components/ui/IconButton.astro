@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+interface Props extends HTMLAttributes<'button'> { icon: IconName; label: string; variant?: 'solid' | 'outline' | 'ghost'; small?: boolean; }
+const { icon, label, variant = 'outline', small, class: className, type = 'button', ...rest } = Astro.props;
+---
+<button {...rest} type={type} aria-label={label} class:list={['ui-button', 'ui-button--icon', `ui-button--${variant}`, { 'ui-button--small-icon': small }, className]}><Icon name={icon} /></button>

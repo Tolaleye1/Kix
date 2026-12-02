@@ -1,0 +1,13 @@
+---
+import Wordmark from '../ui/Wordmark.astro';
+import Link from '../ui/Link.astro';
+import IconButton from '../ui/IconButton.astro';
+import AccountMenu from '../account/AccountMenu.astro';
+interface Props { account?: boolean; }
+const { account = false } = Astro.props;
+---
+<header class:list={['home-header', { 'home-header--account': account }]}>
+ <Link href="/" variant="brand" aria-label="Kix home"><Wordmark compact /></Link>
+ <nav id="home-navigation" class="home-navigation" aria-label="Main navigation">{['Men','Women','Kids','Customize'].map((name,index)=><Link variant="nav" class={index===0?'ui-link--emphasis':''} href="#preview-status" data-preview={`${name==='Customize'?'Shoe customization':`${name}’s browsing`} is coming soon.`}>{name}</Link>)}<Link variant="nav" href={account ? '/#membership' : '#membership'}>Membership</Link></nav>
+ <div class="home-header-actions"><IconButton icon="menu" label="Open navigation" variant="ghost" class="home-menu-toggle" aria-expanded="false" aria-controls="home-navigation" data-menu-toggle /><IconButton icon="bag" label="Shopping bag — coming soon" variant="ghost" data-preview="Your shopping bag will be available when the store opens." /><AccountMenu /></div>
+</header>

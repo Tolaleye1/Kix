@@ -1,0 +1,32 @@
+---
+import IconButton from './IconButton.astro';
+interface Props { id: string; name?: string; value?: number; disabled?: boolean; }
+const { id, name, value = 1, disabled } = Astro.props;
+const initial = Number.isSafeInteger(value) && value >= 1 ? value : 1;
+---
+<div class="ui-stepper" data-stepper>
+  <IconButton icon="minus" label="Decrease quantity" variant="ghost" disabled={disabled || initial === 1} data-step="-1" />
+  <label for={id} class="sr-only">Quantity</label>
+  <input id={id} name={name} type="number" inputmode="numeric" min="1" step="1" value={initial} disabled={disabled} />
+  <IconButton icon="plus" label="Increase quantity" variant="ghost" disabled={disabled} data-step="1" />
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach(stepper => {
+    const input = stepper.querySelector('input')!;
+    const minus = stepper.querySelector<HTMLButtonElement>('[data-step="-1"]')!;
+    let previous = Number(input.value);
+    const update = (value: number) => {
+      previous = Number.isSafeInteger(value) && value >= 1 ? value : previous;
+      input.value = String(previous);
+      minus.disabled = input.disabled || previous <= 1;
+    };
+    input.addEventListener('change', () => update(input.valueAsNumber));
+    stepper.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+      button.addEventListener('click', () => {
+        update(previous + Number(button.dataset.step));
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+  });
+</script>

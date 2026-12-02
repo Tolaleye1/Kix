@@ -1,0 +1,49 @@
+{
+  "name": "wix-astro-blank",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "astro": "astro",
+    "dev": "wix dev",
+    "build": "wix build",
+    "wix": "wix",
+    "preview": "wix preview",
+    "release": "wix release",
+    "generate": "wix generate",
+    "env": "wix env",
+    "skills": "wix skills",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@lucide/astro": "1.84.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.301.2",
+    "@opentelemetry/resources": "^3.1.1",
+    "@opentelemetry/sdk-logs": "^3.1.1",
+    "@wix/astro": "^2.39.0",
+    "@wix/astro-pages": "^2.0.4",
+    "@wix/categories": "^1.0.234",
+    "@wix/dashboard": "^1.3.43",
+    "@wix/ecom": "^1.0.2714",
+    "@wix/essentials": "^1.0.6",
+    "@wix/identity": "^1.0.281",
+    "@wix/members": "^1.0.511",
+    "@wix/redirects": "^1.0.134",
+    "@wix/sdk": "^1.21.5",
+    "@wix/stores": "^1.0.1015",
+    "astro": "^5.8.0",
+    "posthog-js": "^1.456.5",
+    "react-google-recaptcha-enterprise": "^1.0.3",
+    "typescript": "^5.8.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/react": "^4.3.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@wix/astro-wix-hosting-adapter": "^2.0.0",
+    "@wix/cli": "^1.1.92",
+    "node": "24.22.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

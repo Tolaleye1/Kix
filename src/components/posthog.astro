@@ -1,0 +1,50 @@
+﻿---
+// Bundled SDK uses the lockfile version and shares the facade with account scripts.
+---
+<script>
+  import posthog from 'posthog-js';
+  import { configureAnalytics } from '../scripts/analytics';
+  import { sanitizeAnalyticsEvent, sanitizeLifecycleLog } from '../scripts/analytics-privacy';
+  const token = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN;
+  const host = import.meta.env.PUBLIC_POSTHOG_HOST;
+  try {
+    if (token?.trim() && host?.trim()) {
+      posthog.init(token, {
+        api_host: import.meta.env.PUBLIC_POSTHOG_PROXY_HOST?.trim() || host,
+        ui_host: 'https://us.posthog.com',
+        defaults: '2026-08-30',
+        capture_pageview: true,
+        capture_pageleave: true,
+        autocapture: false,
+        rageclick: false,
+        capture_dead_clicks: false,
+        capture_performance: false,
+        save_campaign_params: false,
+        mask_personal_data_properties: true,
+        disable_session_recording: true,
+        disable_surveys: true,
+        enable_recording_console_log: false,
+        before_send: sanitizeAnalyticsEvent,
+        capture_exceptions: {
+          capture_unhandled_errors: true,
+          capture_unhandled_rejections: true,
+          capture_console_errors: false,
+        },
+        logs: {
+          serviceName: 'wix-astro-web',
+          environment: import.meta.env.DEV ? 'development' : 'production',
+          captureConsoleLogs: false,
+          // Remote settings can enable console capture. Allow only our fixed lifecycle messages.
+          beforeSend: record => sanitizeLifecycleLog(record, window.location.href),
+        },
+      });
+      configureAnalytics(posthog);
+    } else {
+      configureAnalytics();
+      if (import.meta.env.DEV) console.error(`${token?.trim() ? 'PUBLIC_POSTHOG_HOST' : 'PUBLIC_POSTHOG_PROJECT_TOKEN'} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once it is configured`);
+    }
+  } catch {
+    configureAnalytics();
+    if (import.meta.env.DEV) console.warn('PostHog initialization failed; account actions remain available.');
+  }
+</script>

@@ -1,0 +1,13 @@
+---
+import Wordmark from '../ui/Wordmark.astro';
+import Link from '../ui/Link.astro';
+import TextField from '../ui/TextField.astro';
+import IconButton from '../ui/IconButton.astro';
+import Heading from '../ui/Heading.astro';
+const groups=[['Shop','Men','Women','Kids','Customize','Sale'],['Support','Help Center','Shipping','Returns','Order Status','Size Guide'],['Company','About Kix','Sustainability','Careers','Investors','News']];
+---
+<footer class="home-footer ui-divider">
+ <div class="home-footer-brand"><Link href="/" variant="brand" aria-label="Kix home"><Wordmark compact /></Link><p class="ui-note">© {new Date().getFullYear()} Kix. All rights reserved.</p></div>
+ <div class="home-footer-links">{groups.map(([title,...items])=><div><Heading level="h3" variant="small">{title}</Heading><ul class="ui-list">{items.map(item=><li><span class="ui-unavailable" aria-disabled="true" title="Coming soon">{item}</span></li>)}</ul></div>)}</div>
+ <div class="home-newsletter"><Heading level="h3" variant="small">Join Our Newsletter</Heading><p class="ui-note">Be the first to know about new releases.</p><div class="home-newsletter-field"><TextField id="newsletter-email" type="email" label="Email address — newsletter coming soon" placeholder="Email address" disabled /><IconButton icon="right" label="Newsletter signup coming soon" variant="solid" disabled /></div><p class="ui-note">Newsletter signup coming soon</p><p class="ui-note home-social">Social links coming soon</p></div>
+</footer>

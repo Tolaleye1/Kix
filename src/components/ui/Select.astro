@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+interface Props extends Omit<HTMLAttributes<'select'>, 'id'> { id: string; label: string; }
+const { id, label, class: className, ...rest } = Astro.props;
+---
+<div class:list={['ui-field',className]}>
+  <label class="sr-only" for={id}>{label}</label>
+  <select {...rest} id={id} class="ui-field__control ui-select"><slot /></select>
+  <span class="ui-select-icon"><Icon name="down" /></span>
+</div>

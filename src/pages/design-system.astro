@@ -1,0 +1,148 @@
+﻿---
+import PhotoCredit from '../components/ui/PhotoCredit.astro';
+import {productPhotos} from '../data/unsplash';
+import Layout from '../layouts/Layout.astro';
+import '../styles/site.css';
+import Panel from '../components/design-system/Panel.astro';
+import Button from '../components/ui/Button.astro';
+import IconButton from '../components/ui/IconButton.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import TextField from '../components/ui/TextField.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import GoogleMark from '../components/ui/GoogleMark.astro';
+import Select from '../components/ui/Select.astro';
+import QuantityStepper from '../components/ui/QuantityStepper.astro';
+import Chip from '../components/ui/Chip.astro';
+import ColorSwatch from '../components/ui/ColorSwatch.astro';
+import SizeOption from '../components/ui/SizeOption.astro';
+import Badge from '../components/ui/Badge.astro';
+import Thumbnail from '../components/ui/Thumbnail.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import Wordmark from '../components/ui/Wordmark.astro';
+import MediaTile from '../components/ui/MediaTile.astro';
+import Heading from '../components/ui/Heading.astro';
+import Surface from '../components/ui/Surface.astro';
+import Link from '../components/ui/Link.astro';
+import CarouselDots from '../components/ui/CarouselDots.astro';
+import ProductSection from '../components/home/ProductSection.astro';
+// Component specimens only. These are not catalog or inventory records.
+const palette = [
+  ['primary','Primary','#E10600'], ['black','Black','#111111'], ['background','Background','#F7F1E9'],
+  ['surface','Surface','#EDE3D8'], ['secondary','Text Secondary','#6B7280'], ['success','Success','#2F6B3A'],
+  ['warning','Warning','#F6A21A'], ['info','Info','#2563EB'], ['sale','Sale','#FF6B6B'], ['border','Border','#E5E7EB'],
+];
+const scale = [['Display','56/64'],['H1','40/48'],['H2','32/40'],['H3','24/32'],['Body','16/24'],['Small','14/20'],['Caption','12/16']];
+const colors = ['white','black','red','navy','olive'] as const;
+const tones = ['beige','mint','peach','pink'] as const;
+const iconNames: IconName[] = ['search','user','bag','heart','menu','grid','left','right','up','down','plus','minus','close','external','lock','truck','shield','rotate','gift','star'];
+---
+<Layout title="Kix | Design system">
+  <main class="ds-sheet">
+    <h1 class="sr-only">Kix design system</h1>
+    <div class="ds-row ds-top">
+      <Panel id="colors" title="Brand Colors" description="Core palette and semantic colors used across the app.">
+        <div class="ds-colors">{palette.map(([key,label,hex]) => <figure><div class="ds-swatch" data-color={key}></div><figcaption><p class="ds-color-name">{label}</p><p class="ds-caption">{hex}</p></figcaption></figure>)}</div>
+      </Panel>
+      <Panel id="typography" title="Typography" description="Clean, bold and minimal type scale.">
+        <div class="ds-type-top"><div><div class="ds-aa" aria-hidden="true">Aa</div><p class="ds-font-name">Arial Narrow</p></div><dl class="ds-type-table">{scale.map(([label,value]) => <><dt>{label}</dt><dd>{value}</dd></>)}</dl></div>
+        <div class="ds-type-example"><p class="ds-type-heading">New Release</p><p class="ds-type-product">Product name pending</p><p class="ds-muted">Timeless style. Reimagined for today.</p><p class="ds-muted">A modern classic with heritage details<br />and premium materials.</p></div>
+      </Panel>
+      <Panel id="buttons" title="Buttons" description="Primary, secondary and icon buttons.">
+        <div class="ds-button-stack">
+          <Button icon="bag" endIcon="right" data-demo>Add to Cart</Button>
+          <Button variant="outline" endIcon="right" data-demo>Shop Now</Button>
+          <div class="ds-icon-buttons"><IconButton icon="heart" label="Favorite example" data-demo /><IconButton icon="share" label="Share example" data-demo /><IconButton icon="bookmark" label="Bookmark example" data-demo /><IconButton icon="bag" label="Shopping bag example" variant="solid" data-demo /></div>
+          <div class="ds-button-states"><Button compact data-demo>Default</Button><Button compact state="hover" data-demo>Hover</Button><Button compact state="pressed" data-demo>Pressed</Button><Button compact disabled>Disabled</Button></div>
+          <Button variant="outline" icon="bookmark" endIcon="right" data-demo>Save Design</Button>
+        </div>
+      </Panel>
+      <Panel id="inputs" title="Input Fields" description="Form elements and dropdowns.">
+        <div class="ds-fields">
+          <TextField id="demo-search" label="Search products example" type="search" icon="search" placeholder="Search products..." autocomplete="off" />
+          <div class="ds-field-row"><Select id="demo-select" label="Size dropdown example"><option value="">Size</option>{[7,7.5,8,8.5,9,9.5,10,10.5,11,12].map(size => <option value={size}>{size}</option>)}</Select><QuantityStepper id="demo-quantity" /></div>
+          <TextField id="demo-email" label="Email address example" type="email" placeholder="Email address" autocomplete="email" />
+          <TextField id="demo-password" label="Password example" type="password" placeholder="Password" autocomplete="new-password" />
+        </div>
+      </Panel>
+    </div>
+    <div class="ds-row ds-middle">
+      <Panel id="navigation" title="Navigation" description="Header, category navigation and footer style.">
+        <div class="ds-nav" aria-label="Header component example">
+          <Wordmark />
+          <div class="ds-nav-links" role="group" aria-label="Navigation examples">{['MEN','WOMEN','KIDS','CUSTOMIZE','MEMBERSHIP'].map((label,index) => <button class="ds-nav-tab" type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-nav-example>{label}</button>)}</div>
+          <div class="ds-nav-actions"><IconButton icon="bag" label="Bag example" variant="ghost" data-demo /><IconButton icon="user" label="Account example" variant="ghost" data-demo /></div>
+        </div>
+        <nav aria-label="Breadcrumb example"><ol class="ds-breadcrumb"><li><button type="button" data-demo>Home</button></li><li><button type="button" data-demo>Men</button></li><li><button type="button" data-demo>Product</button></li><li aria-current="page">Customize</li></ol></nav>
+        <fieldset class="ds-chips"><legend class="sr-only">Category example</legend>{['All','Running','Basketball','Skate','Training','Lifestyle'].map((label,index) => <Chip name="category" value={label} checked={index === 0}>{label}</Chip>)}</fieldset>
+      </Panel>
+      <Panel id="products" title="Product Card Variations" description="Different styles used across the app for variety.">
+        <div class="ds-products">{tones.map((tone,index) => <ProductCard tone={tone}>
+          {index === 2 && <Badge slot="badge" tiny>NEW</Badge>}{index === 3 && <Badge slot="badge" variant="sale" tiny>16% OFF</Badge>}
+          <IconButton slot="action" small icon="bag" variant="solid" label={`Add to cart example ${index + 1}`} data-demo />
+        </ProductCard>)}</div>
+        <p class="ds-caption">Style examples only. Images and product data pending.</p>
+      </Panel>
+    </div>
+    <div class="ds-row ds-bottom">
+      <Panel id="thumbnails" title="Thumbnails" description="Product image thumbnails and view selector.">
+        <fieldset class="ds-thumbnails"><legend class="sr-only">Product view example</legend>{['Side','Front','Back','Top','Bottom','3D View'].map((label,index) => <Thumbnail name="view" label={label} checked={index === 0} />)}</fieldset>
+      </Panel>
+      <Panel id="selectors" title="Selectors" description="Color, size and variant selection.">
+        <fieldset class="ds-colors-select"><legend class="sr-only">Color example</legend>{colors.map(color => <ColorSwatch name="color" color={color} label={color} checked={color === 'red'} />)}</fieldset>
+        <fieldset><legend class="ds-title ds-size-title">Size</legend><div class="ds-sizes">{['7','7.5','8','8.5','9','9.5','10','10.5','11','12'].map(size => <SizeOption name="shoe-size" value={size} checked={size === '8'} />)}</div></fieldset>
+      </Panel>
+      <Panel id="badges" title="Badges" description="Product, sale and status badges.">
+        <div class="ds-badges" role="group" aria-label="Badge style examples, not product claims"><Badge>New Release</Badge><Badge variant="sale">16% Off</Badge><Badge variant="bestseller">Bestseller</Badge><Badge variant="limited">Limited</Badge><Badge variant="stock">In Stock</Badge><Badge variant="custom">Customizable</Badge></div>
+      </Panel>
+      <Panel id="icons" title="Icons" description="Minimal line icons (24px)">
+        <div class="ds-icons">{iconNames.map(name => <span title={name} role="img" aria-label={name}><Icon name={name} /></span>)}</div>
+      </Panel>
+    </div>
+    <p class="ds-notice">Component examples only. KIX is a placeholder wordmark. System fonts replace Helvetica Now. Original Kix images are pending.</p>
+    <p class="ds-notice" role="status" id="demo-status" aria-live="polite" aria-atomic="true"></p>
+    <details class="ds-extra">
+      <summary>More component states</summary>
+      <div class="ds-extra-grid">
+        <div><h2 class="ds-title">Loading and disabled</h2><Button loading>Loading</Button><Button variant="outline" disabled>Unavailable</Button><Select id="disabled-select" label="Disabled size example" disabled><option>Size unavailable</option></Select><SizeOption name="disabled-size" value="8" disabled /></div>
+        <div><h2 class="ds-title">Field states</h2><TextField id="invalid-email" label="Invalid email example" type="email" value="example" error="Enter a valid email address." /><TextField id="disabled-field" label="Disabled field example" placeholder="Disabled field" disabled /></div>
+        <div><h2 class="ds-title">Loading product</h2><ProductCard loading /></div>
+        <div><h2 class="ds-title">Image fallback</h2><ProductCard src="data:image/png;base64,invalid" alt="Unavailable example" /><p class="ds-caption">Rating style example, no reviews</p><div class="ds-rating" aria-label="Filled, half and empty star styles"><Icon name="star" class="ds-star-filled" /><Icon name="halfStar" /><Icon name="star" /></div></div>
+      </div>
+    </details>
+    <div class="ui-storefront"><Heading>Compact storefront</Heading><Wordmark compact /><p class="ui-note">Regular sans-serif storefront theme; stock photos remain illustrative.</p><PhotoCredit photo={productPhotos['rise-01']} /></div>
+    <details class="ds-extra" id="homepage-components">
+      <summary>Homepage components and collection states</summary>
+      <div class="ds-extra-grid">
+        <div><Heading variant="small">Links and pagination</Heading><Link href="#homepage-components" variant="button">Explore</Link><CarouselDots count={4} target="specimen" /><p class="ui-note">Pagination style specimen; homepage banners wire its controls.</p>{[0,1,2,3].map(i => <span id={`specimen-${i}`} hidden />)}</div>
+        <Surface tone="campaign"><Heading variant="small">Campaign surface</Heading><p class="ui-note">New campaign tone, with existing system typography.</p></Surface>
+        <MediaTile tone="lilac" label="Lilac category tile" />
+        <ProductCard tone="purple" variant="popular"><span slot="title">Popular card specimen</span><p slot="price" class="ui-card__price">Price pending</p></ProductCard>
+      </div>
+      <div class="ui-storefront ui-home-reference"><Heading>Reference homepage</Heading><p class="ui-note">Condensed hierarchy and responsive scale; accounts retain their compact theme.</p><ProductCard tone="mint" variant="popular" alt="Image action specimen" imageAction={{'aria-label':'Read the image action specimen','href':'#homepage-components'}}><span slot="title">Image action specimen</span><p slot="price" class="ui-card__price">Price pending</p></ProductCard></div>
+      <ProductSection id="fixture-empty" title="Empty collection" products={[]} tones={['beige']} variant="arrival" />
+      <ProductSection id="fixture-error" title="Collection error" products={[]} tones={['beige']} variant="arrival" state="error" />
+      <ProductSection id="fixture-loading" title="Loading collection" products={[]} tones={['beige']} variant="arrival" state="loading" />
+    </details>
+    <details class="ds-extra" id="account-components">
+      <summary>Account form components</summary>
+      <div class="ds-extra-grid ui-storefront">
+        <Surface tone="account"><Heading variant="account-title">Sign in</Heading><TextField account visibleLabel id="account-example" label="Email" type="email" placeholder="Email address" error="Enter a valid email address." /></Surface>
+        <div><TextField account id="account-password-example" label="Password example" type="password" helper="Use at least 8 characters." /><Checkbox id="checkbox-example" checked>Remember me</Checkbox><Checkbox id="checkbox-disabled" disabled>Unavailable</Checkbox></div>
+        <div><Button account>Sign in</Button><Button account loading>Sign in</Button><Button account provider variant="outline"><GoogleMark />Continue with Google</Button></div>
+      </div>
+    </details>
+  </main>
+</Layout>
+<script>
+  const status = document.getElementById('demo-status')!;
+  let announcement = 0;
+  document.querySelectorAll<HTMLButtonElement>('[data-demo]').forEach(button => {
+    button.addEventListener('click', () => { status.textContent = `Component example only. No store action occurred. (${++announcement})`; });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-nav-example]').forEach(button => {
+    button.addEventListener('click', () => {
+      button.parentElement!.querySelectorAll('[data-nav-example]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
+</script>
+

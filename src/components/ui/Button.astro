@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+interface Props extends HTMLAttributes<'button'> {
+  variant?: 'solid' | 'outline' | 'ghost'; icon?: IconName; endIcon?: IconName;
+  compact?: boolean; account?: boolean; provider?: boolean; loading?: boolean; state?: 'hover' | 'pressed';
+}
+const { variant = 'solid', icon, endIcon, compact, account, provider, loading, state, class: className, disabled, type = 'button', ...rest } = Astro.props;
+---
+<button {...rest} type={type} disabled={disabled || loading} aria-busy={loading || undefined} data-state={state} class:list={['ui-button', `ui-button--${variant}`, { 'ui-button--compact': compact, 'ui-button--account': account, 'ui-button--provider': provider }, className]}>
+  <span class="ui-button__content">{icon && <Icon name={icon} />}{loading ? 'Loading…' : <slot />}</span>
+  {endIcon && <Icon name={endIcon} class="ui-button__end" />}
+</button>

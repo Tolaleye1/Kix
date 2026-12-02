@@ -1,0 +1,6 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'a'> { variant?: 'text' | 'button' | 'nav' | 'brand'; large?: boolean; }
+const {variant='text',large,class:className,...rest} = Astro.props;
+---
+<a {...rest} class:list={['ui-link',`ui-link--${variant}`,{'ui-button':variant==='button','ui-link--large':large},className]}><slot /></a>

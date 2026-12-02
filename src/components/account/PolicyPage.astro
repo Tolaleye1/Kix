@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../home/Header.astro';
+import '../../styles/site.css';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<Layout title={`${title} | Kix`} description={`Temporary Kix ${title.toLowerCase()}.`}><div class="account-page member-page ui-storefront"><a class="ui-skip-link" href="#main">Skip to content</a><Header account /><main id="main" class="account-content policy-content"><h1 class="ui-heading ui-heading--account-title">{title}</h1><p><strong>Temporary draft.</strong> These details are for the account preview. The site owner must review and complete this notice before public release.</p><slot /><p><a class="ui-link" href="/create-account">Create account</a> · <a class="ui-link" href="/sign-in">Sign in</a></p></main><p id="preview-status" class="ui-toast" role="status"></p></div></Layout>
+<script>import '../../scripts/home';</script>

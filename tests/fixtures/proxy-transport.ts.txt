@@ -1,0 +1,18 @@
+// PREVIEW ONLY: copy to src/pages/e/transport-probe-09-c61e.ts for the
+// --transport checks. Remove and rebuild before any production release.
+import type { APIRoute } from 'astro';
+import { proxyPostHog } from '../../server/posthog-proxy';
+export const POST: APIRoute = ({ request }) => proxyPostHog(request, undefined, async (_url, init) => {
+  let bytes = 0;
+  let firstBytes: number[] = [];
+  const reader = (init!.body as ReadableStream<Uint8Array>).getReader();
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (!bytes) firstBytes = [...value.slice(0, 16)];
+    bytes += value.length;
+    if (bytes > 65 * 1024 * 1024) { await reader.cancel(); return new Response(null, { status: 413 }); }
+  }
+  const headers = new Headers(init!.headers);
+  return Response.json({ bytes, firstBytes, encoding: headers.get('content-encoding'), cookieForwarded: headers.has('cookie'), appAuthorizationForwarded: headers.has('authorization') });
+});

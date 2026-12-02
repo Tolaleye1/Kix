@@ -1,0 +1,5 @@
+---
+interface Props { level?: 'h1' | 'h2' | 'h3'; variant?: 'hero' | 'campaign' | 'section' | 'small' | 'account-hero' | 'account-title' | 'account-signup'; id?: string; }
+const {level:Tag='h2',variant='section',id} = Astro.props;
+---
+<Tag id={id} class:list={['ui-heading',`ui-heading--${variant}`]}><slot /></Tag>

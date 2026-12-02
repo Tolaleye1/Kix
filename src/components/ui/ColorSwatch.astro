@@ -1,0 +1,6 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'color'> { name: string; color: 'white' | 'black' | 'red' | 'navy' | 'olive'; label: string; }
+const { color, label, class: className, ...rest } = Astro.props;
+---
+<label class:list={['ui-choice ui-color',className]} data-color={color} title={label}><input {...rest} type="radio" value={color} aria-label={label} /><span class="ui-choice__face"></span></label>

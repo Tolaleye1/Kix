@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+interface Props extends Omit<HTMLAttributes<'input'>, 'id'> { id: string; label: string; icon?: IconName; error?: string; helper?: string; helperOnFocus?: boolean; account?: boolean; visibleLabel?: boolean; }
+const { id, label, icon, error, helper, helperOnFocus, account, visibleLabel, type = 'text', class: className, ...rest } = Astro.props;
+const descriptions = [rest['aria-describedby'], helper && `${id}-helper`, (error || account) && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+<div class:list={['ui-field', {'ui-field--leading': icon, 'ui-field--trailing': type === 'password', 'ui-field--account': account}, className]}>
+  <label for={id} class={visibleLabel ? 'ui-field__label' : 'sr-only'}>{label}</label>
+  <div class="ui-field__input-wrap">
+  {icon && <span class="ui-field__icon"><Icon name={icon} /></span>}
+  <input {...rest} id={id} type={type} class="ui-field__control" aria-invalid={error ? 'true' : undefined} aria-describedby={descriptions} />
+  {type === 'password' && <button type="button" class="ui-button ui-button--ghost ui-field__toggle" aria-label={`Show ${label.toLowerCase()}`} aria-controls={id} aria-pressed="false" data-password-toggle data-field-label={label.toLowerCase()}><span data-eye><Icon name="eye" /></span><span data-eye-off hidden><Icon name="eyeOff" /></span></button>}
+  </div>
+  {helper && <p class:list={['ui-note', { 'ui-field__helper--focus': helperOnFocus }]} id={`${id}-helper`}>{helper}</p>}
+  {(error || account) && <p class="ui-field__error" id={`${id}-error`} hidden={!error}>{error}</p>}
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-password-toggle]').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.getAttribute('aria-controls')!) as HTMLInputElement;
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(reveal));
+      button.setAttribute('aria-label', `${reveal ? 'Hide' : 'Show'} ${button.dataset.fieldLabel}`);
+      button.querySelector<HTMLElement>('[data-eye]')!.hidden = reveal;
+      button.querySelector<HTMLElement>('[data-eye-off]')!.hidden = !reveal;
+    });
+  });
+</script>

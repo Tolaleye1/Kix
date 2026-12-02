@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/site.css';
+import Header from '../components/home/Header.astro';
+import Footer from '../components/home/Footer.astro';
+import Banner from '../components/home/Banner.astro';
+import ProductSection from '../components/home/ProductSection.astro';
+import Heading from '../components/ui/Heading.astro';
+import Link from '../components/ui/Link.astro';
+import MediaTile from '../components/ui/MediaTile.astro';
+import Surface from '../components/ui/Surface.astro';
+import Icon, {type IconName} from '../components/ui/Icon.astro';
+import {categoryTones,arrivalTones,popularTones,homeCategories} from '../data/home';
+import {loadHomepage} from '../lib/homepage';
+import {imgAttrs} from '../wix/media';
+export const prerender = false;
+const home = await loadHomepage();
+const benefits:{icon:IconName;title:string;copy:string}[]=[{icon:'truck',title:'Shipping',copy:'Details coming soon'},{icon:'rotate',title:'Returns',copy:'Policy coming soon'},{icon:'lock',title:'Member access',copy:'Details coming soon'}];
+---
+<Layout title="Kix | Move your way" description="Explore the Kix catalog. New perspectives. Your next move.">
+ <div class="home-page ui-storefront ui-home-reference"><Link href="#main" class="ui-skip-link">Skip to content</Link><Header />
+ <main id="main">
+ <Banner id="featured" kind="hero" slides={home.hero} />
+ <p id="catalog-notice" class="ui-note home-preview-note" tabindex="-1">Catalog preview · Shopping coming soon.</p>
+ <section id="categories" class="home-content home-categories" aria-labelledby="category-title">
+  <div class="home-section-heading"><Heading id="category-title">Shop by Category</Heading><Link href="#category-grid" data-home-event="promotion" data-promotion-id="view_all:categories" data-placement="view_all" data-position="1" data-destination-state="in_page">View All</Link></div>
+  {home.categoriesUnavailable && <p class="ui-note" role="alert">Some collections are unavailable. <Link href="/" data-catalog-retry>Try again</Link></p>}
+  <div id="category-grid" class="home-category-grid">{home.categories.map((category,index)=>{
+   const attrs=imgAttrs(category.imageUrl,'(max-width: 599px) 45vw, 18vw');
+   return <div class="home-category"><Link href="#catalog-notice" data-home-event="promotion" data-promotion-id={'category:'+category.slug} data-placement="category" data-category-id={category.id} data-position={index+1} data-preview={category.name+' browsing is coming soon.'}><MediaTile fit="contain" tone={categoryTones[index]} label={category.name} src={attrs.src} width={1024} height={1024} srcset={attrs.srcSet} sizes={attrs.sizes} /><span class="ui-category-label">{category.name}</span></Link></div>;
+  })}</div>
+ </section>
+ <ProductSection id="new-arrivals" title="New Arrivals" categoryId={homeCategories.arrivals} {...home.arrivals} tones={arrivalTones} variant="arrival" />
+ <Banner id="collection" kind="collection" slides={home.collection} />
+ <ProductSection id="popular" title="Popular Right Now" categoryId={homeCategories.popular} {...home.popular} tones={popularTones} variant="popular" />
+ <section id="membership" class="home-content home-membership" aria-labelledby="membership-title"><Heading id="membership-title">Members Get More</Heading><div class="home-benefits">{benefits.map(benefit=><Surface tone="panel" class="home-benefit"><Icon name={benefit.icon} /><div><Heading level="h3" variant="small">{benefit.title}</Heading><p class="ui-note">{benefit.copy}</p></div></Surface>)}</div></section>
+ </main><Footer /><p id="preview-status" class="ui-toast" role="status" aria-live="polite" aria-atomic="true"></p></div>
+</Layout>
+<script>import '../scripts/home';</script>

@@ -1,0 +1,5 @@
+---
+interface Props { compact?: boolean; }
+const {compact=false}=Astro.props;
+---
+<span class:list={['ui-wordmark',{'ui-wordmark--compact':compact}]} aria-label="Kix, placeholder wordmark">KIX{!compact && <small>Placeholder</small>}</span>

@@ -1,0 +1,5 @@
+---
+interface Props { count: number; target: string; }
+const {count,target} = Astro.props;
+---
+<div class="ui-dots" aria-label="Choose a slide">{Array.from({length:count},(_,index) => <button type="button" class="ui-dot" aria-label={`Show slide ${index+1}`} aria-controls={`${target}-${index}`} aria-pressed={index===0?'true':'false'} data-slide-index={index}><span /></button>)}</div>

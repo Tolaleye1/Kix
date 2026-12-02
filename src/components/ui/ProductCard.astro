@@ -1,0 +1,20 @@
+---
+interface Props { fit?: 'contain' | 'cover'; tone?: 'beige' | 'mint' | 'peach' | 'pink' | 'lilac' | 'purple'; src?: string; alt?: string; width?:number; height?:number; srcset?:string; sizes?:string; loading?: boolean; variant?: 'default' | 'arrival' | 'popular'; imageAction?: Record<string, string | number>; }
+const {fit='contain', tone = 'beige', src, alt = '', width,height,srcset,sizes, loading, variant = 'default', imageAction } = Astro.props;
+---
+<article class:list={['ui-card',`ui-card--${fit}`, `ui-card--${tone}`, `ui-card--${variant}`]} aria-busy={loading || undefined}>
+  <div class="ui-card__media" data-image-container>
+    {src && !loading && <img class="ui-card__image" src={src} alt={alt} width={width} height={height} srcset={srcset} sizes={sizes} loading="lazy" data-fallback-image />}
+    <span class="ui-placeholder" data-image-fallback hidden={!!src && !loading}>{loading ? 'Loading product…' : 'Kix image pending'}</span>
+    {imageAction && !loading && <a {...imageAction} href={String(imageAction.href ?? '#catalog-notice')} class="ui-card__image-link" aria-label={String(imageAction['aria-label'] ?? `View ${alt}`)} />}
+    {Astro.slots.has('badge') && <div class="ui-card__badge"><slot name="badge" /></div>}
+    {Astro.slots.has('action') && <div class="ui-card__action"><slot name="action" /></div>}
+  </div>
+  <div class="ui-card__body">
+    <h3 class="ui-card__title"><slot name="title">{loading ? 'Loading…' : 'Product data pending'}</slot></h3>
+    {loading ? <div class="ui-card__skeleton" aria-hidden="true" /> : <slot name="price"><p class="ds-caption">Component example</p></slot>}
+    <slot />
+    <slot name="credit" />
+  </div>
+</article>
+<script>import './image-fallback';</script>

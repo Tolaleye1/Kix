@@ -1,0 +1,16 @@
+---
+import IconButton from '../ui/IconButton.astro';
+---
+<div class="account-menu" data-account-menu>
+  <IconButton icon="user" label="Account" variant="ghost" aria-expanded="false" aria-controls="account-menu-panel" data-account-toggle />
+  <div class="account-menu-panel ui-surface ui-surface--account" id="account-menu-panel" hidden>
+    <p class="ui-note" data-member-label role="status">Loading account…</p>
+    <div data-member-visitor hidden><a class="ui-link" href="/sign-in">Sign in</a><a class="ui-link" href="/create-account">Create account</a></div>
+    <div data-member-session hidden><a class="ui-link" href="/account">My account</a><button class="ui-text-action" type="button" data-member-logout>Sign out</button></div>
+    <button class="ui-text-action" type="button" data-member-retry hidden>Refresh account</button>
+    <p class="ui-note" data-profile-feedback role="status"></p>
+  </div>
+</div>
+<script>
+  import '../../scripts/member-menu';
+</script>

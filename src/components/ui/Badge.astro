@@ -1,0 +1,5 @@
+---
+interface Props { variant?: 'new' | 'sale' | 'bestseller' | 'limited' | 'stock' | 'custom'; tiny?: boolean; }
+const { variant = 'new', tiny } = Astro.props;
+---
+<span class:list={['ui-badge', `ui-badge--${variant}`, {'ui-badge--tiny':tiny}]}><slot /></span>

@@ -1,0 +1,5 @@
+---
+interface Props { tone?: 'beige' | 'campaign' | 'panel' | 'account'; class?: string; }
+const {tone='beige',class:className} = Astro.props;
+---
+<div class:list={['ui-surface',`ui-surface--${tone}`,className]}><slot /></div>

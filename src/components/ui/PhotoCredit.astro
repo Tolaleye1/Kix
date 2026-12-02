@@ -1,0 +1,7 @@
+---
+import Link from './Link.astro';
+import type {StockPhoto} from '../../data/unsplash';
+interface Props {photo:StockPhoto;}
+const {photo}=Astro.props;
+---
+<p class="ui-note ui-photo-credit">Photo by <Link href={photo.profile}>{photo.photographer}</Link> on <Link href={photo.page}>Unsplash</Link></p>
